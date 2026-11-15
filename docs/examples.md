@@ -9,8 +9,8 @@ PySpokes. They are independent: read the ones that look like your problem.
 | [A shared LLM gateway with local overrides](#a-shared-llm-gateway-with-local-overrides) | `priority`, `name` |
 | [Report formats that depend on what is installed](#report-formats-that-depend-on-what-is-installed) | `get_spokes(raw=True)` |
 | [Connectors that need credentials](#connectors-that-need-credentials) | `raw: true` |
-| [A guardrail that must be present](#a-guardrail-that-must-be-present) | `required=True`, `pyspokes check` in CI |
-| [An audit trail for a batch run](#an-audit-trail-for-a-batch-run) | resolution tracking, `pyspokes inventory` |
+| [A guardrail that must be present](#a-guardrail-that-must-be-present) | `required=True`, `pyspokes-cli check` in CI |
+| [An audit trail for a batch run](#an-audit-trail-for-a-batch-run) | resolution tracking, `pyspokes-cli inventory` |
 
 Every example follows the same split. A *core* package owns the interface and
 has no spokes. Other packages implement it and ship a `spokes.yaml`. The
@@ -297,7 +297,7 @@ pyspokes.exceptions.SpokeNotFoundError: No spoke found for required type <class 
 The same condition is visible before running anything:
 
 ```text
-$ pyspokes status support_pipeline.py
+$ pyspokes-cli status support_pipeline.py
 ┏━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┓
 ┃ Spoke type  ┃ Required ┃ Has default ┃ Name ┃ Status ┃
 ┡━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━┩
@@ -309,7 +309,7 @@ which makes it a one-line gate in CI, run after the production dependencies
 are installed:
 
 ```bash
-pyspokes check src/ | jq -e '[.invocations[] | select(.status == "error")] | length == 0'
+pyspokes-cli check src/ | jq -e '[.invocations[] | select(.status == "error")] | length == 0'
 ```
 
 The command exits with status 1 while a required spoke is missing, and 0 once
@@ -373,7 +373,7 @@ Storing the inventory next to it records everything that *could* have been
 used:
 
 ```bash
-pyspokes inventory > run-$(date +%F)-inventory.json
+pyspokes-cli inventory > run-$(date +%F)-inventory.json
 ```
 
 **What PySpokes brings.** The answer to "which implementation ran?" comes from

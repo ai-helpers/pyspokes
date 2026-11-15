@@ -46,7 +46,7 @@ def test_main_does_not_hide_unrelated_import_errors(monkeypatch):
 
 def test_main_runs_the_cli_application(monkeypatch):
     """Run the Typer application when the CLI dependencies are available."""
-    monkeypatch.setattr(sys, "argv", ["pyspokes", "--help"])
+    monkeypatch.setattr(sys, "argv", ["pyspokes-cli", "--help"])
 
     with pytest.raises(SystemExit) as exit_info:
         cli.main()

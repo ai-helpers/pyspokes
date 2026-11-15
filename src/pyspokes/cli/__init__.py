@@ -16,5 +16,5 @@ def main():
     except ModuleNotFoundError as error:
         if error.name is None or error.name.split(".")[0] not in _CLI_DEPENDENCIES:
             raise
-        sys.exit(f"The pyspokes command line needs the 'cli' extra ({error.name} is not installed).\nInstall it with: pip install \"pyspokes[cli]\"")
+        sys.exit(f"The pyspokes-cli command needs the 'cli' extra ({error.name} is not installed).\nInstall it with: pip install \"pyspokes[cli]\"")
     run()

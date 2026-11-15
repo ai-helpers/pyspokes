@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), written
+the way Python packaging spells it: `0.1.0a2` is semver's `0.1.0-alpha.2`.
+
+## [Unreleased]
+
+First public alpha of `pyspokes`.
+
+### Added
+
+- **Resolution by type.** `get_spoke(SomeInterface)` returns the highest-priority implementation
+  and `get_spokes(SomeInterface)` returns all of them, optionally filtered by `name`. Spokes
+  are returned as instances, or as the class or factory itself with `raw=True`.
+- **Declarative spokes.** A package lists what it provides in a `spokes.yaml` YAML file at its
+  root; each entry has a `path` and optional `name`, `priority` and `raw` fields.
+  Malformed entries are skipped with a warning that names the problem, unknown fields included.
+- **Programmatic registration** with `register_spoke`, and `disable_discovery` to skip the scan of
+  installed packages entirely.
+- **Discovery** of `spokes.yaml` files in regular installs, editable installs, uv workspaces and
+  distributions whose import name differs from their distribution name. A package can also
+  declare its definitions through a `pyspokes` entry point.
+- **`Hub`**, the class behind the module-level functions, exported together with the
+  shared `hub` instance, `SpokeDef` and `SpokeBinding`.
+- **Typed errors** in `pyspokes.exceptions`, all deriving from `PySpokesError`:
+  `SpokeDefinitionError`, `SpokeLoadError`, `SpokeNotFoundError` (a required spoke is
+  missing) and `SpokeRawMismatchError` (`raw=False` requested for a raw spoke).
+- **Configuration through the environment**, read when the hub is first used:
+  `PYSPOKES_ONLY_PACKAGES`, `PYSPOKES_ONLY_SPOKES` and
+  `PYSPOKES_TRACK_RESOLUTIONS`.
+- **Traceability.** INFO logs describe every resolution and its call site, and
+  `get_resolutions` returns what was resolved when tracking is enabled.
+- **Command line**, installed with the `cli` extra (`pip install "pyspokes[cli]"`); the core
+  library only depends on PyYAML.
+    - `pyspokes inventory` prints a JSON report of every package and spoke found, with the reason
+      for anything that was not loaded.
+    - `pyspokes check` scans a codebase for `get_spoke()` / `get_spokes()` calls and
+      reports what each one would resolve to, as JSON or as a table (`--format table`).
+    - `pyspokes status` is a shortcut for `check --format table`.
+- **Type information.** The package ships a `py.typed` marker: `get_spoke(Greeter)` is inferred
+  as `Greeter | None`.
+
+### Fixed
+
+- Discovery no longer warns `Cannot locate the package: ... does not exist` for distributions whose
+  metadata directory is not spelled in normalized form (for example `ruamel.yaml-0.17.40.dist-info`
+  or an `.egg-info` directory): the directory the distribution was loaded from is used as is.

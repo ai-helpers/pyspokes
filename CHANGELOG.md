@@ -16,6 +16,10 @@ the way Python packaging spells it: `0.1.0a2` is semver's `0.1.0-alpha.2`.
   Everything imported from `pyspokes` itself is unchanged; only code importing those modules
   directly needs updating.
 
+## [0.1.0a5] - 2026-11-15
+
+- docs: add tuto new section (#2)
+
 ## [0.1.0a4] - 2026-11-15
 
 ### Changed
@@ -70,6 +74,8 @@ First public alpha of `pyspokes`.
 - Discovery no longer warns `Cannot locate the package: ... does not exist` for distributions whose
   metadata directory is not spelled in normalized form (for example `ruamel.yaml-0.17.40.dist-info`
   or an `.egg-info` directory): the directory the distribution was loaded from is used as is.
+
+[0.1.0a5]: https://github.com/ai-helpers/pyspokes/compare/0.1.0a4...0.1.0a5
 
 [0.1.0a4]: https://github.com/ai-helpers/pyspokes/compare/0.1.0a3...0.1.0a4
 

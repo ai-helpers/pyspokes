@@ -250,7 +250,7 @@ and an application that picks a channel without importing any of them.</p>
 <h2>Install<a class="headerlink" href="#install" title="Link to this heading">¶</a></h2>
 <p>PySpokes needs Python 3.13 or later.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pyspokes<span class="w">          </span><span class="c1"># the library</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyspokes[cli]"</span><span class="w">   </span><span class="c1"># the library and the `pyspokes` command</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyspokes[cli]"</span><span class="w">   </span><span class="c1"># the library and the `pyspokes-cli` command</span>
 </pre></div>
 </div>
 <p>The library depends only on PyYAML. The <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra adds Typer and Rich for the
@@ -374,7 +374,7 @@ priority first. The third one came from the <code class="docutils literal notran
 <section id="check-what-the-hub-sees">
 <h2>5. Check what the hub sees<a class="headerlink" href="#check-what-the-hub-sees" title="Link to this heading">¶</a></h2>
 <p>With the <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra installed:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes status main.py
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes-cli status main.py
 ┏━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
 ┃ Spoke type ┃ Required ┃ Has default ┃ Name    ┃ Status  ┃
 ┡━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩

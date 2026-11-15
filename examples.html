@@ -267,10 +267,10 @@ PySpokes. They are independent: read the ones that look like your problem.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">raw:</span> <span class="pre">true</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#a-guardrail-that-must-be-present">A guardrail that must be present</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">required=True</span></code>, <code class="docutils literal notranslate"><span class="pre">pyspokes</span> <span class="pre">check</span></code> in CI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required=True</span></code>, <code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">check</span></code> in CI</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#an-audit-trail-for-a-batch-run">An audit trail for a batch run</a></p></td>
-<td><p>resolution tracking, <code class="docutils literal notranslate"><span class="pre">pyspokes</span> <span class="pre">inventory</span></code></p></td>
+<td><p>resolution tracking, <code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">inventory</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -516,7 +516,7 @@ deployment, not in production.</p>
 </pre></div>
 </div>
 <p>The same condition is visible before running anything:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes status support_pipeline.py
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes-cli status support_pipeline.py
 ┏━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┓
 ┃ Spoke type  ┃ Required ┃ Has default ┃ Name ┃ Status ┃
 ┡━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━┩
@@ -526,7 +526,7 @@ deployment, not in production.</p>
 </div>
 <p>which makes it a one-line gate in CI, run after the production dependencies
 are installed:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes<span class="w"> </span>check<span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-e<span class="w"> </span><span class="s1">'[.invocations[] | select(.status == "error")] | length == 0'</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes-cli<span class="w"> </span>check<span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-e<span class="w"> </span><span class="s1">'[.invocations[] | select(.status == "error")] | length == 0'</span>
 </pre></div>
 </div>
 <p>The command exits with status 1 while a required spoke is missing, and 0 once
@@ -584,7 +584,7 @@ used, since both depend on what was installed that night.</p>
 </div>
 <p>Storing the inventory next to it records everything that <em>could</em> have been
 used:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes<span class="w"> </span>inventory<span class="w"> </span>&gt;<span class="w"> </span>run-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>-inventory.json
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes-cli<span class="w"> </span>inventory<span class="w"> </span>&gt;<span class="w"> </span>run-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>-inventory.json
 </pre></div>
 </div>
 <p><strong>What PySpokes brings.</strong> The answer to “which implementation ran?” comes from

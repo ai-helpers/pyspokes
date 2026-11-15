@@ -355,7 +355,7 @@ constructor needs arguments only the application knows:</p>
 <h3>Invalid entries<a class="headerlink" href="#invalid-entries" title="Link to this heading">¶</a></h3>
 <p>An entry that is not a mapping, has no <code class="docutils literal notranslate"><span class="pre">path</span></code>, has a non-boolean <code class="docutils literal notranslate"><span class="pre">raw</span></code>, or
 contains an unknown field is skipped with a warning. The rest of the file still
-loads. <a class="reference internal" href="inspecting.html#inventory-what-is-installed"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">pyspokes</span> <span class="pre">inventory</span></code></span></a> lists
+loads. <a class="reference internal" href="inspecting.html#inventory-what-is-installed"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">inventory</span></code></span></a> lists
 every skipped entry with the reason.</p>
 <p>A misspelled field is named in the warning, along with the fields that exist:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WARNING /work/notify-app/notify_app/spokes.yaml: entry 3 of package notify_app is invalid: unknown field 'colour'. Allowed fields are 'path', 'name', 'priority', 'raw'.

@@ -254,10 +254,10 @@ ships four ways to see what the hub is doing:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="#inventory-what-is-installed"><code class="docutils literal notranslate"><span class="pre">pyspokes</span> <span class="pre">inventory</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#inventory-what-is-installed"><code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">inventory</span></code></a></p></td>
 <td><p>Which packages and spokes can the hub see, and why not the others?</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#check-what-will-my-code-get"><code class="docutils literal notranslate"><span class="pre">pyspokes</span> <span class="pre">check</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#check-what-will-my-code-get"><code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">check</span></code></a></p></td>
 <td><p>What will each <code class="docutils literal notranslate"><span class="pre">get_spoke</span></code> call in my code return?</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#logs-what-happened-at-runtime">Logs</a></p></td>
@@ -272,7 +272,7 @@ ships four ways to see what the hub is doing:</p>
 <p>The two commands need the <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pyspokes[cli]&quot;</span></code>.</p>
 <section id="inventory-what-is-installed">
 <h2>Inventory: what is installed<a class="headerlink" href="#inventory-what-is-installed" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes<span class="w"> </span>inventory
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes-cli<span class="w"> </span>inventory
 </pre></div>
 </div>
 <p>prints a JSON object with one key per installed package. A package that
@@ -311,10 +311,10 @@ spoke carries a <code class="docutils literal notranslate"><span class="pre">rea
 </ul>
 <p>The inventory is plain JSON, so <code class="docutils literal notranslate"><span class="pre">jq</span></code> does the filtering:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># packages that provide spokes</span>
-pyspokes<span class="w"> </span>inventory<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'to_entries | map(select(.value.loaded)) | map(.key)'</span>
+pyspokes-cli<span class="w"> </span>inventory<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'to_entries | map(select(.value.loaded)) | map(.key)'</span>
 
 <span class="c1"># every spoke that failed to load, with the reason</span>
-pyspokes<span class="w"> </span>inventory<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'[.[] | .spokes // {} | to_entries[] | select(.value.valid | not)</span>
+pyspokes-cli<span class="w"> </span>inventory<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'[.[] | .spokes // {} | to_entries[] | select(.value.valid | not)</span>
 <span class="s1">                          | {spoke: .key, reason: .value.reason}]'</span>
 </pre></div>
 </div>
@@ -323,14 +323,14 @@ to explain why they behave differently.</p>
 </section>
 <section id="check-what-will-my-code-get">
 <h2>Check: what will my code get<a class="headerlink" href="#check-what-will-my-code-get" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes<span class="w"> </span>check<span class="w"> </span>src/<span class="w">        </span><span class="c1"># JSON</span>
-pyspokes<span class="w"> </span>status<span class="w"> </span>src/<span class="w">       </span><span class="c1"># the same, as a table</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyspokes-cli<span class="w"> </span>check<span class="w"> </span>src/<span class="w">        </span><span class="c1"># JSON</span>
+pyspokes-cli<span class="w"> </span>status<span class="w"> </span>src/<span class="w">       </span><span class="c1"># the same, as a table</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">check</span></code> finds every <code class="docutils literal notranslate"><span class="pre">get_spoke</span></code> and <code class="docutils literal notranslate"><span class="pre">get_spokes</span></code> call under a path, including
 aliased imports (<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pyspokes</span> <span class="pre">import</span> <span class="pre">get_spoke</span> <span class="pre">as</span> <span class="pre">gs</span></code>, <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">pyspokes</span> <span class="pre">as</span> <span class="pre">ps</span></code>),
 and resolves each one against the current environment.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes status main.py -v
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes-cli status main.py -v
 ┏━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ Spoke type ┃ Required ┃ Has default ┃ Name    ┃ Status  ┃ Docstring                            ┃
 ┡━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩

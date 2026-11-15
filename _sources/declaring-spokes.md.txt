@@ -77,7 +77,7 @@ notifier = sms_class(sender="+15550100")
 
 An entry that is not a mapping, has no `path`, has a non-boolean `raw`, or
 contains an unknown field is skipped with a warning. The rest of the file still
-loads. [`pyspokes inventory`](inspecting.md#inventory-what-is-installed) lists
+loads. [`pyspokes-cli inventory`](inspecting.md#inventory-what-is-installed) lists
 every skipped entry with the reason.
 
 A misspelled field is named in the warning, along with the fields that exist:

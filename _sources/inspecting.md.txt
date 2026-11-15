@@ -5,8 +5,8 @@ ships four ways to see what the hub is doing:
 
 | Tool                              | Answers                                              |
 |-----------------------------------|------------------------------------------------------|
-| [`pyspokes inventory`](#inventory-what-is-installed) | Which packages and spokes can the hub see, and why not the others? |
-| [`pyspokes check`](#check-what-will-my-code-get)     | What will each `get_spoke` call in my code return?  |
+| [`pyspokes-cli inventory`](#inventory-what-is-installed) | Which packages and spokes can the hub see, and why not the others? |
+| [`pyspokes-cli check`](#check-what-will-my-code-get)     | What will each `get_spoke` call in my code return?  |
 | [Logs](#logs-what-happened-at-runtime)               | What was resolved, and from which line?             |
 | [Resolution tracking](#resolution-tracking)          | Which implementations did this process actually use? |
 
@@ -15,7 +15,7 @@ The two commands need the `cli` extra: `pip install "pyspokes[cli]"`.
 ## Inventory: what is installed
 
 ```bash
-pyspokes inventory
+pyspokes-cli inventory
 ```
 
 prints a JSON object with one key per installed package. A package that
@@ -59,10 +59,10 @@ The inventory is plain JSON, so `jq` does the filtering:
 
 ```bash
 # packages that provide spokes
-pyspokes inventory | jq 'to_entries | map(select(.value.loaded)) | map(.key)'
+pyspokes-cli inventory | jq 'to_entries | map(select(.value.loaded)) | map(.key)'
 
 # every spoke that failed to load, with the reason
-pyspokes inventory | jq '[.[] | .spokes // {} | to_entries[] | select(.value.valid | not)
+pyspokes-cli inventory | jq '[.[] | .spokes // {} | to_entries[] | select(.value.valid | not)
                           | {spoke: .key, reason: .value.reason}]'
 ```
 
@@ -72,8 +72,8 @@ to explain why they behave differently.
 ## Check: what will my code get
 
 ```bash
-pyspokes check src/        # JSON
-pyspokes status src/       # the same, as a table
+pyspokes-cli check src/        # JSON
+pyspokes-cli status src/       # the same, as a table
 ```
 
 `check` finds every `get_spoke` and `get_spokes` call under a path, including
@@ -81,7 +81,7 @@ aliased imports (`from pyspokes import get_spoke as gs`, `import pyspokes as ps`
 and resolves each one against the current environment.
 
 ```text
-$ pyspokes status main.py -v
+$ pyspokes-cli status main.py -v
 ┏━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ Spoke type ┃ Required ┃ Has default ┃ Name    ┃ Status  ┃ Docstring                            ┃
 ┡━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩

@@ -9,7 +9,7 @@ PySpokes needs Python 3.13 or later.
 
 ```bash
 pip install pyspokes          # the library
-pip install "pyspokes[cli]"   # the library and the `pyspokes` command
+pip install "pyspokes[cli]"   # the library and the `pyspokes-cli` command
 ```
 
 The library depends only on PyYAML. The `cli` extra adds Typer and Rich for the
@@ -142,7 +142,7 @@ What happened:
 With the `cli` extra installed:
 
 ```text
-$ pyspokes status main.py
+$ pyspokes-cli status main.py
 ┏━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
 ┃ Spoke type ┃ Required ┃ Has default ┃ Name    ┃ Status  ┃
 ┡━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩

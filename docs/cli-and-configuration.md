@@ -1,6 +1,6 @@
 # CLI and configuration
 
-## The `pyspokes` command
+## The `pyspokes-cli` command
 
 The command is part of the `cli` extra:
 
@@ -8,21 +8,21 @@ The command is part of the `cli` extra:
 pip install "pyspokes[cli]"
 ```
 
-Without the extra, `pyspokes` exits with a message telling you how to install
+Without the extra, `pyspokes-cli` exits with a message telling you how to install
 it. The library itself never imports the CLI.
 
 | Command               | Does                                                             |
 |-----------------------|------------------------------------------------------------------|
-| `pyspokes inventory`  | Prints every installed package and the spokes it provides, as JSON. |
-| `pyspokes check`      | Resolves every `get_spoke` / `get_spokes` call under a path.     |
-| `pyspokes status`     | `check --format table`.                                          |
+| `pyspokes-cli inventory`  | Prints every installed package and the spokes it provides, as JSON. |
+| `pyspokes-cli check`      | Resolves every `get_spoke` / `get_spokes` call under a path.     |
+| `pyspokes-cli status`     | `check --format table`.                                          |
 
-### `pyspokes inventory`
+### `pyspokes-cli inventory`
 
 No arguments. The output format is described in
 [Inspecting and debugging](inspecting.md#inventory-what-is-installed).
 
-### `pyspokes check [PATH]`
+### `pyspokes-cli check [PATH]`
 
 | Argument / option      | Default           | Meaning                                         |
 |------------------------|-------------------|-------------------------------------------------|
@@ -34,7 +34,7 @@ Exits with status 1 if `PATH` does not exist. `check` executes the files it
 scans; see the warning in
 [Inspecting and debugging](inspecting.md#check-what-will-my-code-get).
 
-### `pyspokes status [PATH]`
+### `pyspokes-cli status [PATH]`
 
 Takes `PATH` and `--verbose` and prints the table form of `check`.
 

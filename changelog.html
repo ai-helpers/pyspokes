@@ -255,6 +255,19 @@
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>,
 and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>, written
 the way Python packaging spells it: <code class="docutils literal notranslate"><span class="pre">0.1.0a2</span></code> is semver’s <code class="docutils literal notranslate"><span class="pre">0.1.0-alpha.2</span></code>.</p>
+<section id="unreleased">
+<h2>[Unreleased]<a class="headerlink" href="#unreleased" title="Link to this heading">¶</a></h2>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Internal modules were regrouped into two subpackages: <code class="docutils literal notranslate"><span class="pre">pyspokes.discovery</span></code> and
+<code class="docutils literal notranslate"><span class="pre">pyspokes.definitions</span></code> moved to <code class="docutils literal notranslate"><span class="pre">pyspokes.loading</span></code>, and <code class="docutils literal notranslate"><span class="pre">pyspokes.resolutions</span></code> and
+<code class="docutils literal notranslate"><span class="pre">pyspokes.resolution_log</span></code> became <code class="docutils literal notranslate"><span class="pre">pyspokes.resolution.tracker</span></code> and <code class="docutils literal notranslate"><span class="pre">pyspokes.resolution.log</span></code>.
+Everything imported from <code class="docutils literal notranslate"><span class="pre">pyspokes</span></code> itself is unchanged; only code importing those modules
+directly needs updating.</p></li>
+</ul>
+</section>
+</section>
 <section id="a5-2026-11-15">
 <h2><a class="reference external" href="https://github.com/ai-helpers/pyspokes/compare/0.1.0a4...0.1.0a5">0.1.0a5</a> - 2026-11-15<a class="headerlink" href="#a5-2026-11-15" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -263,8 +276,8 @@ the way Python packaging spells it: <code class="docutils literal notranslate"><
 </section>
 <section id="a4-2026-11-15">
 <h2><a class="reference external" href="https://github.com/ai-helpers/pyspokes/compare/0.1.0a3...0.1.0a4">0.1.0a4</a> - 2026-11-15<a class="headerlink" href="#a4-2026-11-15" title="Link to this heading">¶</a></h2>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<section id="id1">
+<h3>Changed<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The command line is now installed as <code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span></code> instead of <code class="docutils literal notranslate"><span class="pre">pyspokes</span></code>
 (<code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">inventory</span></code>, <code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">check</span></code>, <code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">status</span></code>). The <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra keeps
@@ -378,9 +391,13 @@ or an <code class="docutils literal notranslate"><span class="pre">.egg-info</sp
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
+<li><a class="reference internal" href="#unreleased">[Unreleased]</a><ul>
+<li><a class="reference internal" href="#changed">Changed</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#a5-2026-11-15">0.1.0a5 - 2026-11-15</a></li>
 <li><a class="reference internal" href="#a4-2026-11-15">0.1.0a4 - 2026-11-15</a><ul>
-<li><a class="reference internal" href="#changed">Changed</a></li>
+<li><a class="reference internal" href="#id1">Changed</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#a3-2026-11-15">0.1.0a3 - 2026-11-15</a></li>

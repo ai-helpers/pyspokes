@@ -3,9 +3,9 @@ from unittest import mock
 import pytest
 
 from pyspokes._constants import ENV_VARS_PREFIX
-from pyspokes.discovery import find_spoke_files
 from pyspokes.exceptions import PySpokesError, SpokeNotFoundError, SpokeRawMismatchError
 from pyspokes.hub import UNNAMED, Hub
+from pyspokes.loading.discovery import find_spoke_files
 from tests.support import (
     FAKE_PACKAGE,
     Codec,
@@ -391,7 +391,7 @@ def test_only_packages():
     """Test ONLY_PACKAGES environment variable does filter the modules to be used when looking for spoke candidates to be returned."""
     with mock.patch.dict("os.environ", {f"{ENV_VARS_PREFIX}ONLY_PACKAGES": "imaginary_module1,imaginary_module2"}, clear=True):
         with mock.patch(
-            "pyspokes.discovery._discover_spoke_files",
+            "pyspokes.loading.discovery._discover_spoke_files",
             new=lambda report: [
                 ("imaginary_module1/spokes.yaml", "imaginary_module1"),
                 ("imaginary_module2/spokes.yaml", "imaginary_module2"),

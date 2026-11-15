@@ -112,7 +112,7 @@ def test_module_not_allowed():
 
             return [(str(Path(FAKE_PACKAGE) / "spokes.yaml"), FAKE_PACKAGE)]
 
-        with mock.patch("pyspokes.discovery._discover_spoke_files", patched_find_spoke_files):
+        with mock.patch("pyspokes.loading.discovery._discover_spoke_files", patched_find_spoke_files):
             Hub().scan(report=report)
         assert report[FAKE_PACKAGE]["loaded"] is False
         assert "reason" in report[FAKE_PACKAGE]

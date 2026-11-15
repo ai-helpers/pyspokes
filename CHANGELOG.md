@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), written
 the way Python packaging spells it: `0.1.0a2` is semver's `0.1.0-alpha.2`.
 
+## [Unreleased]
+
+### Changed
+
+- Internal modules were regrouped into two subpackages: `pyspokes.discovery` and
+  `pyspokes.definitions` moved to `pyspokes.loading`, and `pyspokes.resolutions` and
+  `pyspokes.resolution_log` became `pyspokes.resolution.tracker` and `pyspokes.resolution.log`.
+  Everything imported from `pyspokes` itself is unchanged; only code importing those modules
+  directly needs updating.
+
 ## [0.1.0a4] - 2026-11-15
 
 ### Changed

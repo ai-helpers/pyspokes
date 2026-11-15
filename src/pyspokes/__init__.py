@@ -19,7 +19,7 @@ from .hub import (
     spokes_by_name,
     track_resolutions,
 )
-from .resolutions import Resolution
+from .resolution.tracker import Resolution
 
 __all__ = [
     # Resolving and registering spokes

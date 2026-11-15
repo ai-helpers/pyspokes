@@ -6,7 +6,7 @@
 pyspokes is a plugin system built around one idea: your application is the hub, and every implementation it can plug in is a spoke.
 Packages declare their spokes in a `spokes.yaml` file, and the application asks the hub for the interface it needs.
 
-See the full documentation at https://ai-helpers.github.io/pyspokes
+See the full documentation at <https://ai-helpers.github.io/pyspokes>
 
 ## Table of Contents (ToC)
 

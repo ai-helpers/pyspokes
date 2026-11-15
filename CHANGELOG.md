@@ -14,6 +14,10 @@ the way Python packaging spells it: `0.1.0a2` is semver's `0.1.0-alpha.2`.
   (`pyspokes-cli inventory`, `pyspokes-cli check`, `pyspokes-cli status`). The `cli` extra keeps
   its name: `pip install "pyspokes[cli]"`.
 
+## [0.1.0a3] - 2026-11-15
+
+- chore: improve pyroject.toml
+
 ## [0.1.0a2] - 2026-11-15
 
 First public alpha of `pyspokes`.
@@ -56,5 +60,7 @@ First public alpha of `pyspokes`.
 - Discovery no longer warns `Cannot locate the package: ... does not exist` for distributions whose
   metadata directory is not spelled in normalized form (for example `ruamel.yaml-0.17.40.dist-info`
   or an `.egg-info` directory): the directory the distribution was loaded from is used as is.
+
+[0.1.0a3]: https://github.com/ai-helpers/pyspokes/compare/0.1.0a2...0.1.0a3
 
 [0.1.0a2]: https://github.com/ai-helpers/pyspokes/tree/0.1.0a2

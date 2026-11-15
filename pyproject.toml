@@ -36,7 +36,7 @@ cli = [
 ]
 
 [project.scripts]
-pyspokes = "pyspokes.cli:main"
+pyspokes-cli = "pyspokes.cli:main"
 
 [dependency-groups]
 dev = [

@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), written
 the way Python packaging spells it: `0.1.0a2` is semver's `0.1.0-alpha.2`.
 
+## [Unreleased]
+
+### Changed
+
+- The command line is now installed as `pyspokes-cli` instead of `pyspokes`
+  (`pyspokes-cli inventory`, `pyspokes-cli check`, `pyspokes-cli status`). The `cli` extra keeps
+  its name: `pip install "pyspokes[cli]"`.
+
 ## [0.1.0a3] - 2026-11-15
 
 - chore: improve pyroject.toml

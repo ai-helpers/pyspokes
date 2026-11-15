@@ -7,7 +7,7 @@ Guidance for AI code assistants working in this repository.
 **pyspokes** is a plugin system: the application is the hub and each pluggable implementation is a spoke. Spoke packages declare their implementations in a `spokes.yaml` YAML file at the package
 root; pyspokes scans installed distributions for these files and resolves implementations by
 interface type via `get_spoke(SomeInterface)` / `get_spokes(SomeInterface)`. Higher `priority`
-wins; `name` disambiguates. It also ships a Typer-based CLI (`pyspokes`) for inspecting and
+wins; `name` disambiguates. It also ships a Typer-based CLI (`pyspokes-cli`) for inspecting and
 validating spokes.
 
 ## Repository layout

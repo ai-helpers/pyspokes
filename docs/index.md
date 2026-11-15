@@ -23,6 +23,9 @@ two lines above stay as they are.
 
 - New here? The [quickstart](quickstart.md) builds the notification example
   from scratch in a few minutes.
+- Prefer to learn by building? The two tutorials go further: a
+  [spoke package](tutorial-first-spoke-package.md) split across distributions,
+  then an [application](tutorial-using-spokes.md) that consumes it.
 - Writing a package that provides implementations? Read
   [Declaring spokes](declaring-spokes.md).
 - Writing the application that consumes them? Read
@@ -30,6 +33,8 @@ two lines above stay as they are.
 - Wondering whether it fits your case? [Examples](examples.md) shows six
   business situations.
 - Something is not picked up? Go to [Inspecting and debugging](inspecting.md).
+- Curious about the reasoning? Read the [design philosophy](design-philosophy.md).
+  Unsure about a word? See the [glossary](glossary.md).
 
 ```{toctree}
 :maxdepth: 2
@@ -45,11 +50,22 @@ inspecting
 
 ```{toctree}
 :maxdepth: 2
+:caption: Tutorials
+:hidden:
+
+tutorial-first-spoke-package
+tutorial-using-spokes
+```
+
+```{toctree}
+:maxdepth: 2
 :caption: Reference
 :hidden:
 
 api
 cli-and-configuration
 internals
+design-philosophy
+glossary
 changelog
 ```

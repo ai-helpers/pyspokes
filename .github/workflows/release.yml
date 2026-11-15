@@ -1,0 +1,77 @@
+name: Release
+
+# Every merge on main is released: the version is bumped from the conventional-commit messages
+# merged since the last tag (breaking change -> major, feat -> minor, anything else -> patch;
+# a pre-release moves to its next number), committed, tagged, and the tag is handed to the
+# "Release Publication" workflow. Run it manually on main to force a bump, e.g. `stable` to
+# finalize a pre-release. The rules live in scripts/release.py.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump (auto = from the commit messages)
+        type: choice
+        default: auto
+        options: [auto, patch, minor, major, stable, alpha, beta, rc]
+
+# One release at a time; never cancel a release half-way.
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  release:
+    # Only main is released, and the release commit itself never starts a new release.
+    if: github.ref == 'refs/heads/main' && !startsWith(github.event.head_commit.message, 'chore(release):')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the release commit and tag
+      actions: write # start the publication workflow
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main # the tip of main, which may be ahead of the commit that started this run
+          fetch-depth: 0 # full history and tags, to find the commits since the last release
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Bump version
+        id: bump
+        env:
+          BUMP: ${{ inputs.bump || 'auto' }}
+        run: |
+          version=$(uv run --no-project python scripts/release.py next-version --bump "$BUMP")
+          uv run --no-project python scripts/release.py changelog "$version"
+          uv version --no-sync "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Checkers
+        run: |
+          uv sync --all-groups
+          make checkers
+
+      - name: Commit, tag and push
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(release): $VERSION" pyproject.toml uv.lock CHANGELOG.md
+          git tag -a "$VERSION" -m "Release $VERSION"
+          git push --atomic origin HEAD:main "refs/tags/$VERSION"
+
+      # A tag pushed with the workflow token does not start other workflows by itself, so the
+      # publication (and a docs build showing the new version) are started explicitly.
+      - name: Start the publication of the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          gh workflow run publication.yml --repo "$GITHUB_REPOSITORY" --ref "$VERSION"
+          gh workflow run sphinxdocs.yml --repo "$GITHUB_REPOSITORY" --ref main

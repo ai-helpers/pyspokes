@@ -1,0 +1,64 @@
+name: Publication - Dev
+
+# Publishes a pre-release (alpha, beta or rc) of a feature branch to PyPI. Start it manually
+# and pick the branch in "Use workflow from". The version is the next pre-release of what
+# merging the branch would release (e.g. 0.2.0a1 for a feat on top of 0.1.3), with the first
+# number not tagged yet. The bump is committed on a tag only: the branch itself is left
+# untouched, so merging it later releases the regular version.
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: Pre-release kind
+        type: choice
+        default: alpha
+        options: [alpha, beta, rc]
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  publish:
+    # main is released by the "Release" workflow.
+    if: github.ref_type == 'branch' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: prerelease
+    permissions:
+      contents: write # push the pre-release tag
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history and tags, to find the commits since the last release
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Bump version
+        id: bump
+        env:
+          KIND: ${{ inputs.kind }}
+        run: |
+          version=$(uv run --no-project python scripts/release.py next-version --bump "$KIND")
+          uv version --no-sync "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build package
+        run: uv build
+
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always
+
+      - name: Tag the pre-release
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(release): $VERSION" pyproject.toml uv.lock
+          git tag -a "$VERSION" -m "Pre-release $VERSION from $GITHUB_REF_NAME"
+          git push origin "refs/tags/$VERSION"

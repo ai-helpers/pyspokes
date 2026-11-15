@@ -9,12 +9,12 @@ from typing import Any, TypeVar
 from . import config
 from ._constants import LOGGER_NAME
 from .bindings import SpokeBinding, SpokeDef
-from .definitions import iter_spoke_definitions
-from .discovery import find_spoke_files
 from .exceptions import SpokeLoadError, SpokeNotFoundError, SpokeRawMismatchError
 from .inventory import NULL_REPORT_COLLECTOR, ReportCollector
-from .resolution_log import caller_frame, log_resolution
-from .resolutions import Resolution, ResolutionTracker
+from .loading.definitions import iter_spoke_definitions
+from .loading.discovery import find_spoke_files
+from .resolution.log import caller_frame, log_resolution
+from .resolution.tracker import Resolution, ResolutionTracker
 
 UNNAMED: str = "UNNAMED"
 

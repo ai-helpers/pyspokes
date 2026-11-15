@@ -16,16 +16,18 @@ validating spokes.
 src/pyspokes/
 ├── __init__.py                   # Public API (get_spoke, get_spokes, register_spoke, types, errors)
 ├── exceptions.py                 # PySpokesError and its subclasses (all pyspokes errors live here)
-├── hub.py                   # Core: Hub (scan, registration, resolution) and the module-level API
-├── resolution_log.py              # INFO-level injection reports (what was returned, and from which call site)
-├── discovery.py                  # Finds spokes.yaml files in installed distributions
-├── definitions.py         # Loads and validates spokes.yaml contents
-├── bindings.py                      # SpokeDef and runtime wrappers
-├── resolutions.py                # Tracks which spokes were resolved where
+├── hub.py                        # Core: Hub (scan, registration, resolution) and the module-level API
+├── bindings.py                   # SpokeDef and runtime wrappers
 ├── config.py                     # Runtime config from PYSPOKES_* environment variables, read at call time
-├── inventory.py                # Builds spoke discovery reports
+├── inventory.py                  # Builds spoke discovery reports
 ├── _constants.py                 # Shared constants (env var prefix, logger name "pyspokes")
 ├── py.typed                      # Marker telling type checkers the package is typed (keep it)
+├── loading/                      # Finding and parsing spokes.yaml
+│   ├── discovery.py              # Finds spokes.yaml files in installed distributions
+│   └── definitions.py            # Loads and validates spokes.yaml contents
+├── resolution/                   # What was resolved, and where
+│   ├── tracker.py                # Tracks which spokes were resolved where
+│   └── log.py                    # INFO-level injection reports (what was returned, and from which call site)
 └── cli/                          # Command-line tools; needs the optional `cli` extra (typer, rich)
     ├── __init__.py               # `main` entry point; explains how to install the extra when it is missing
     ├── app.py                    # Typer app (commands: inventory, check, status)
@@ -107,14 +109,14 @@ renames it to the released version.
 ref (`main` by default, `--base <ref>` to change it). It extracts that ref's whole `src/pyspokes`
 with `git archive` and times each version in its own subprocess, then prints median/mean/min/max
 timings plus a working-tree/base ratio. Run it manually with `uv run python scripts/run_perf.py` after
-touching discovery code (`discovery.py`, `hub.py`). It is a
+touching discovery code (`loading/discovery.py`, `hub.py`). It is a
 script, not a test: it depends on git state and a populated environment, so keep it out of `tests/`.
 
 ## Gotchas
 
 - Tests import the installed (editable) `pyspokes` package and their own helpers as `tests.support`,
   which works because `tests/` has an `__init__.py`. `scripts/run_perf.py` expects
-  the package at `src/pyspokes` and imports `pyspokes.discovery.find_spoke_files`.
+  the package at `src/pyspokes` and imports `pyspokes.loading.discovery.find_spoke_files`.
 - Runtime behavior is configured through `PYSPOKES_*` environment variables (see `config.py`),
   read at call time — tests rely on setting them before the hub is first used.
 - `pyspokes.cli.executor` imports and executes the files it scans; treat any change there

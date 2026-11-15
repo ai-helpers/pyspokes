@@ -7,10 +7,10 @@ import logging
 from inspect import FrameInfo
 from typing import TYPE_CHECKING, Any
 
-from ._constants import LOGGER_NAME
+from .._constants import LOGGER_NAME
 
 if TYPE_CHECKING:
-    from .bindings import SpokeBinding
+    from ..bindings import SpokeBinding
 
 logger = logging.getLogger(LOGGER_NAME)
 

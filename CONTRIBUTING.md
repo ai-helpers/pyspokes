@@ -109,7 +109,7 @@ tag: your branch is not modified.
 ## Performance-sensitive changes
 
 If your change touches spoke discovery (`src/pyspokes/hub.py`,
-`src/pyspokes/discovery.py`), run the benchmark to compare your working tree against `main`:
+`src/pyspokes/loading/discovery.py`), run the benchmark to compare your working tree against `main`:
 
 ```bash
 uv run python scripts/run_perf.py

@@ -8,9 +8,9 @@ import logging
 import time
 from pathlib import Path
 
-from . import config
-from ._constants import LOGGER_NAME
-from .inventory import NULL_REPORT_COLLECTOR, ReportCollector
+from .. import config
+from .._constants import LOGGER_NAME
+from ..inventory import NULL_REPORT_COLLECTOR, ReportCollector
 
 logger = logging.getLogger(LOGGER_NAME)
 

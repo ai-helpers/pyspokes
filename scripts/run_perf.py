@@ -38,10 +38,13 @@ def run_worker(src_dir: Path, label: str, warmups: int, repetitions: int) -> Non
         raise RuntimeError(f"Expected pyspokes from {src_dir}, but it was imported from {loaded_from}")
 
     try:
-        from pyspokes.discovery import find_spoke_files
+        from pyspokes.loading.discovery import find_spoke_files
     except ImportError:
-        # The base ref may predate the rename of the discovery module.
-        from pyspokes.plugin_discovery import find_spoke_files  # type: ignore[import-not-found,no-redef]
+        # The base ref may predate the move of the discovery module into ``pyspokes.loading``, or its rename.
+        try:
+            from pyspokes.discovery import find_spoke_files  # type: ignore[import-not-found,no-redef]
+        except ImportError:
+            from pyspokes.plugin_discovery import find_spoke_files  # type: ignore[import-not-found,no-redef]
 
     for _ in range(warmups):
         find_spoke_files()

@@ -3,8 +3,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from pyspokes.discovery import _discover_declared_spoke_files, _discover_spoke_files
 from pyspokes.inventory import ReportCollector
+from pyspokes.loading.discovery import _discover_declared_spoke_files, _discover_spoke_files
 
 
 def make_distribution(root: Path, name: str = "example-distribution", files=()):
@@ -31,9 +31,9 @@ def test_standard_lookup_is_used_without_declarations(clean_tmp_path):
     distribution = make_distribution(tmp_path, name="standard-package")
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
-        mock.patch("pyspokes.discovery._packages_by_distribution", return_value={}),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery._packages_by_distribution", return_value={}),
     ):
         results = _discover_spoke_files()
 
@@ -56,7 +56,7 @@ def test_declared_locations_support_multiple_references(clean_tmp_path):
     entry_point = make_entry_point("first_package, second_package", distribution=distribution)
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
     ):
         results, distributions = _discover_declared_spoke_files()
 
@@ -77,9 +77,9 @@ def test_declared_distribution_skips_standard_lookup(clean_tmp_path):
     entry_point = make_entry_point("custom_package", distribution=distribution)
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
-        mock.patch("pyspokes.discovery._packages_by_distribution", return_value={}),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery._packages_by_distribution", return_value={}),
     ):
         report = {}
         results = _discover_spoke_files(ReportCollector(report))
@@ -100,7 +100,7 @@ def test_declared_package_requires_root_level_spokes_file(clean_tmp_path):
     entry_point = make_entry_point("package", distribution=distribution)
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
     ):
         report = {}
         results, _ = _discover_declared_spoke_files(ReportCollector(report))
@@ -121,8 +121,8 @@ def test_declared_discovery_does_not_import_packages(clean_tmp_path):
     entry_point = make_entry_point("package", distribution=distribution)
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
-        mock.patch("pyspokes.discovery.importlib.import_module", side_effect=AssertionError("package imported")),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[entry_point]),
+        mock.patch("pyspokes.loading.discovery.importlib.import_module", side_effect=AssertionError("package imported")),
     ):
         results, _ = _discover_declared_spoke_files()
 
@@ -139,10 +139,10 @@ def test_distribution_name_mismatch_is_resolved(clean_tmp_path):
     distribution = make_distribution(tmp_path, name="display-name")
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
         mock.patch(
-            "pyspokes.discovery._packages_by_distribution",
+            "pyspokes.loading.discovery._packages_by_distribution",
             return_value={"display_name": ["actual_package"]},
         ),
     ):
@@ -163,10 +163,10 @@ def test_distribution_name_mismatch_without_spokes_file_is_reported(clean_tmp_pa
     distribution = make_distribution(tmp_path, name="display-name")
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
         mock.patch(
-            "pyspokes.discovery._packages_by_distribution",
+            "pyspokes.loading.discovery._packages_by_distribution",
             return_value={"display_name": ["actual_package"]},
         ),
     ):
@@ -193,9 +193,9 @@ def test_record_fallback_accepts_only_package_root(clean_tmp_path):
     distribution = make_distribution(tmp_path, name="record-package", files=[recorded_file])
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
-        mock.patch("pyspokes.discovery._packages_by_distribution", return_value={}),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery._packages_by_distribution", return_value={}),
     ):
         report = {}
         results = _discover_spoke_files(ReportCollector(report))
@@ -220,9 +220,9 @@ def test_record_fallback_rejects_nested_spokes_file(clean_tmp_path):
     )
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
-        mock.patch("pyspokes.discovery._packages_by_distribution", return_value={}),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery._packages_by_distribution", return_value={}),
     ):
         results = _discover_spoke_files()
 
@@ -243,9 +243,9 @@ def test_record_fallback_handles_dotted_distribution_name(clean_tmp_path):
     )
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
-        mock.patch("pyspokes.discovery._packages_by_distribution", return_value={}),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery._packages_by_distribution", return_value={}),
     ):
         results = _discover_spoke_files()
 
@@ -265,9 +265,9 @@ def test_non_normalized_metadata_directory_is_found(clean_tmp_path, caplog):
     distribution = importlib.metadata.PathDistribution(dist_info)
 
     with (
-        mock.patch("pyspokes.discovery.importlib.metadata.entry_points", return_value=[]),
-        mock.patch("pyspokes.discovery.importlib.metadata.distributions", return_value=[distribution]),
-        mock.patch("pyspokes.discovery._packages_by_distribution", return_value={}),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.entry_points", return_value=[]),
+        mock.patch("pyspokes.loading.discovery.importlib.metadata.distributions", return_value=[distribution]),
+        mock.patch("pyspokes.loading.discovery._packages_by_distribution", return_value={}),
         caplog.at_level("WARNING", logger="pyspokes"),
     ):
         results = _discover_spoke_files()

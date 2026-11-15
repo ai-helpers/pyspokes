@@ -7,10 +7,10 @@ from typing import Any
 
 from yaml import safe_load
 
-from ._constants import LOGGER_NAME
-from .bindings import SpokeDef
-from .exceptions import SpokeDefinitionError
-from .inventory import NULL_REPORT_COLLECTOR, ReportCollector
+from .._constants import LOGGER_NAME
+from ..bindings import SpokeDef
+from ..exceptions import SpokeDefinitionError
+from ..inventory import NULL_REPORT_COLLECTOR, ReportCollector
 
 logger = logging.getLogger(LOGGER_NAME)
 

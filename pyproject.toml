@@ -1,6 +1,6 @@
 [project]
 name = "pyspokes"
-version = "0.1.0b4"
+version = "0.1.0b5"
 description = "Type-based spoke discovery and resolution for Python applications"
 authors = [{ name = "AI Helpers", email = "vasseur.corentin@gmail.com" }]
 readme = "README.md"

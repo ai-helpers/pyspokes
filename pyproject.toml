@@ -31,7 +31,7 @@ Changelog = "https://github.com/ai-helpers/pyspokes/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 cli = [
-    "typer>=0.20.0,<0.21",
+    "typer>=0.20.0,<0.30",
     "rich>=13.0.0,<16",
 ]
 

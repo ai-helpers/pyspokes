@@ -351,7 +351,7 @@ long as it happens before the first <code class="docutils literal notranslate"><
 </div>
 <p>All three are unset by default, which means no filtering and no tracking.</p>
 <section id="pyspokes-only-packages">
-<h3><code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_PACKAGES</span></code><a class="headerlink" href="#pyspokes-only-packages" title="Link to this heading">¶</a></h3>
+<span id="pyspokes_only_packages"></span><h3><code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_PACKAGES</span></code><a class="headerlink" href="#pyspokes-only-packages" title="Link to this heading">¶</a></h3>
 <p>Names are import package names, the ones that appear as keys in the inventory:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYSPOKES_ONLY_PACKAGES</span><span class="o">=</span>notify_app,billing_spokes<span class="w"> </span>python<span class="w"> </span>main.py
 </pre></div>
@@ -360,7 +360,7 @@ long as it happens before the first <code class="docutils literal notranslate"><
 <code class="docutils literal notranslate"><span class="pre">Not</span> <span class="pre">listed</span> <span class="pre">in</span> <span class="pre">PYSPOKES_ONLY_PACKAGES.</span></code> and logged at <code class="docutils literal notranslate"><span class="pre">WARNING</span></code>.</p>
 </section>
 <section id="pyspokes-only-spokes">
-<h3><code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_SPOKES</span></code><a class="headerlink" href="#pyspokes-only-spokes" title="Link to this heading">¶</a></h3>
+<span id="pyspokes_only_spokes"></span><h3><code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_SPOKES</span></code><a class="headerlink" href="#pyspokes-only-spokes" title="Link to this heading">¶</a></h3>
 <p>A spoke id is the package name followed by the <code class="docutils literal notranslate"><span class="pre">path</span></code> from <code class="docutils literal notranslate"><span class="pre">spokes.yaml</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYSPOKES_ONLY_SPOKES</span><span class="o">=</span>notify_app.channels.EmailNotifier<span class="w"> </span>python<span class="w"> </span>main.py
 </pre></div>

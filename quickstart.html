@@ -264,7 +264,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysp
 <a class="reference internal" href="cli-and-configuration.html"><span class="std std-doc">command-line tools</span></a>.</p>
 </section>
 <section id="define-the-interface">
-<h2>1. Define the interface<a class="headerlink" href="#define-the-interface" title="Link to this heading">¶</a></h2>
+<span id="1-define-the-interface"></span><h2>1. Define the interface<a class="headerlink" href="#define-the-interface" title="Link to this heading">¶</a></h2>
 <p>The hub resolves by type, so start with the type the application will ask for.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># notify_app/notifier.py</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
@@ -279,7 +279,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysp
 </div>
 </section>
 <section id="write-the-implementations">
-<h2>2. Write the implementations<a class="headerlink" href="#write-the-implementations" title="Link to this heading">¶</a></h2>
+<span id="2-write-the-implementations"></span><h2>2. Write the implementations<a class="headerlink" href="#write-the-implementations" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># notify_app/channels.py</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">notify_app.notifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">Notifier</span>
 
@@ -310,7 +310,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysp
 that returns an instance.</p>
 </section>
 <section id="declare-them-as-spokes">
-<h2>3. Declare them as spokes<a class="headerlink" href="#declare-them-as-spokes" title="Link to this heading">¶</a></h2>
+<span id="3-declare-them-as-spokes"></span><h2>3. Declare them as spokes<a class="headerlink" href="#declare-them-as-spokes" title="Link to this heading">¶</a></h2>
 <p>Add a <code class="docutils literal notranslate"><span class="pre">spokes.yaml</span></code> file at the root of the package, next to <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code>:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># notify_app/spokes.yaml</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">channels.EmailNotifier</span>
@@ -346,7 +346,7 @@ that returns an instance.</p>
 <p>Then install the package (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> is enough while developing).</p>
 </section>
 <section id="ask-the-hub">
-<h2>4. Ask the hub<a class="headerlink" href="#ask-the-hub" title="Link to this heading">¶</a></h2>
+<span id="4-ask-the-hub"></span><h2>4. Ask the hub<a class="headerlink" href="#ask-the-hub" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># main.py</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">notify_app.notifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">Notifier</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspokes</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_spoke</span><span class="p">,</span> <span class="n">get_spokes</span>
@@ -379,7 +379,7 @@ priority first. The third one came from the <code class="docutils literal notran
 </ul>
 </section>
 <section id="check-what-the-hub-sees">
-<h2>5. Check what the hub sees<a class="headerlink" href="#check-what-the-hub-sees" title="Link to this heading">¶</a></h2>
+<span id="5-check-what-the-hub-sees"></span><h2>5. Check what the hub sees<a class="headerlink" href="#check-what-the-hub-sees" title="Link to this heading">¶</a></h2>
 <p>With the <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra installed:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes-cli status main.py
 ┏━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓

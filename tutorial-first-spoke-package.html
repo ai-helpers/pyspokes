@@ -296,7 +296,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysp
 </div>
 </section>
 <section id="the-core-package-owns-the-interface">
-<h2>1. The core package owns the interface<a class="headerlink" href="#the-core-package-owns-the-interface" title="Link to this heading">¶</a></h2>
+<span id="1-the-core-package-owns-the-interface"></span><h2>1. The core package owns the interface<a class="headerlink" href="#the-core-package-owns-the-interface" title="Link to this heading">¶</a></h2>
 <p>The core package holds the type the application will ask for. It has no
 spokes and does not depend on PySpokes.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># greet-core/greet_core/greeter.py</span>
@@ -331,7 +331,7 @@ spokes and does not depend on PySpokes.</p>
 </div>
 </section>
 <section id="the-application-asks-for-the-interface">
-<h2>2. The application asks for the interface<a class="headerlink" href="#the-application-asks-for-the-interface" title="Link to this heading">¶</a></h2>
+<span id="2-the-application-asks-for-the-interface"></span><h2>2. The application asks for the interface<a class="headerlink" href="#the-application-asks-for-the-interface" title="Link to this heading">¶</a></h2>
 <p>Write the application now, before any implementation exists:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># app.py</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">greet_core.greeter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Greeter</span>
@@ -359,7 +359,7 @@ nothing installed provides a <code class="docutils literal notranslate"><span cl
 found” into an error instead of <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 </section>
 <section id="a-provider-package-ships-the-spokes">
-<h2>3. A provider package ships the spokes<a class="headerlink" href="#a-provider-package-ships-the-spokes" title="Link to this heading">¶</a></h2>
+<span id="3-a-provider-package-ships-the-spokes"></span><h2>3. A provider package ships the spokes<a class="headerlink" href="#a-provider-package-ships-the-spokes" title="Link to this heading">¶</a></h2>
 <p>The provider implements the interface. It is ordinary Python: nothing in it
 imports PySpokes.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># greet-english/greet_english/greeters.py</span>
@@ -425,7 +425,7 @@ default priority of 1.</p></li>
 </ul>
 </section>
 <section id="ask-the-hub-what-it-sees">
-<h2>4. Ask the hub what it sees<a class="headerlink" href="#ask-the-hub-what-it-sees" title="Link to this heading">¶</a></h2>
+<span id="4-ask-the-hub-what-it-sees"></span><h2>4. Ask the hub what it sees<a class="headerlink" href="#ask-the-hub-what-it-sees" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">status</span></code> finds every <code class="docutils literal notranslate"><span class="pre">get_spoke</span></code> and <code class="docutils literal notranslate"><span class="pre">get_spokes</span></code> call in a file
 and reports whether the hub can answer it:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pyspokes-cli status app.py
@@ -446,7 +446,7 @@ FormalGreeter
 the script’s own output appears above the table. Point it at code you trust.</p>
 </section>
 <section id="change-the-result-by-installing-a-package">
-<h2>5. Change the result by installing a package<a class="headerlink" href="#change-the-result-by-installing-a-package" title="Link to this heading">¶</a></h2>
+<span id="5-change-the-result-by-installing-a-package"></span><h2>5. Change the result by installing a package<a class="headerlink" href="#change-the-result-by-installing-a-package" title="Link to this heading">¶</a></h2>
 <p>Create a second provider with a single, higher-priority spoke:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># greet-loud/greet_loud/greeters.py</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">greet_core.greeter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Greeter</span>
@@ -490,7 +490,7 @@ FormalGreeter
 is installed, and the application never lists them.</p>
 </section>
 <section id="a-spoke-that-cannot-be-imported">
-<h2>6. A spoke that cannot be imported<a class="headerlink" href="#a-spoke-that-cannot-be-imported" title="Link to this heading">¶</a></h2>
+<span id="6-a-spoke-that-cannot-be-imported"></span><h2>6. A spoke that cannot be imported<a class="headerlink" href="#a-spoke-that-cannot-be-imported" title="Link to this heading">¶</a></h2>
 <p>Add a third greeter to <code class="docutils literal notranslate"><span class="pre">greet-english</span></code> that needs a package you have not
 installed:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># greet-english/greet_english/fancy.py</span>

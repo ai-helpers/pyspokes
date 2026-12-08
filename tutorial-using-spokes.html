@@ -261,7 +261,7 @@ without installing anything.</p>
 <code class="docutils literal notranslate"><span class="pre">greet-core</span></code> and <code class="docutils literal notranslate"><span class="pre">greet-english</span></code> installed. The outputs below assume the
 <code class="docutils literal notranslate"><span class="pre">emoji</span></code> package from its last step is installed too.</p>
 <section id="resolve-inside-a-function">
-<h2>1. Resolve inside a function<a class="headerlink" href="#resolve-inside-a-function" title="Link to this heading">¶</a></h2>
+<span id="1-resolve-inside-a-function"></span><h2>1. Resolve inside a function<a class="headerlink" href="#resolve-inside-a-function" title="Link to this heading">¶</a></h2>
 <p>Start with the smallest program that works:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># welcome.py</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -292,7 +292,7 @@ to call <code class="docutils literal notranslate"><span class="pre">disable_dis
 work, then pass the result to whatever needs it.</p>
 </section>
 <section id="let-configuration-choose">
-<h2>2. Let configuration choose<a class="headerlink" href="#let-configuration-choose" title="Link to this heading">¶</a></h2>
+<span id="2-let-configuration-choose"></span><h2>2. Let configuration choose<a class="headerlink" href="#let-configuration-choose" title="Link to this heading">¶</a></h2>
 <p>Names exist so that something outside the code can choose between
 implementations. Read the style from an environment variable:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -315,7 +315,7 @@ falls back on priority. One line covers both the configured and the
 unconfigured case.</p>
 </section>
 <section id="fail-with-a-useful-message">
-<h2>3. Fail with a useful message<a class="headerlink" href="#fail-with-a-useful-message" title="Link to this heading">¶</a></h2>
+<span id="3-fail-with-a-useful-message"></span><h2>3. Fail with a useful message<a class="headerlink" href="#fail-with-a-useful-message" title="Link to this heading">¶</a></h2>
 <p>A typo in the configuration currently ends in a traceback:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ GREETING_STYLE=pirate python welcome.py Ada
 ...
@@ -344,7 +344,7 @@ Unknown greeting style 'pirate'. Installed styles: casual, emoji, formal
 application decides what that means.</p>
 </section>
 <section id="keep-working-when-nothing-is-installed">
-<h2>4. Keep working when nothing is installed<a class="headerlink" href="#keep-working-when-nothing-is-installed" title="Link to this heading">¶</a></h2>
+<span id="4-keep-working-when-nothing-is-installed"></span><h2>4. Keep working when nothing is installed<a class="headerlink" href="#keep-working-when-nothing-is-installed" title="Link to this heading">¶</a></h2>
 <p>An unknown style is a mistake. No style configured and no greeter installed is
 not: the program can still do something sensible. Give it a built-in fallback
 for that case only:</p>
@@ -401,7 +401,7 @@ directly. <code class="docutils literal notranslate"><span class="pre">default</
 </div>
 </section>
 <section id="make-the-hub-a-parameter">
-<h2>5. Make the hub a parameter<a class="headerlink" href="#make-the-hub-a-parameter" title="Link to this heading">¶</a></h2>
+<span id="5-make-the-hub-a-parameter"></span><h2>5. Make the hub a parameter<a class="headerlink" href="#make-the-hub-a-parameter" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pick_greeter</span></code> talks to the shared hub, which sees whatever is installed on
 the machine running it. That makes it hard to test. Pass the hub in, with the
 shared one as the default:</p>
@@ -443,7 +443,7 @@ shared one as the default:</p>
 hub, so the program behaves exactly as before.</p>
 </section>
 <section id="test-without-installing-anything">
-<h2>6. Test without installing anything<a class="headerlink" href="#test-without-installing-anything" title="Link to this heading">¶</a></h2>
+<span id="6-test-without-installing-anything"></span><h2>6. Test without installing anything<a class="headerlink" href="#test-without-installing-anything" title="Link to this heading">¶</a></h2>
 <p>A test builds its own hub, turns discovery off, and registers exactly the
 spokes it needs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tests/test_welcome.py</span>

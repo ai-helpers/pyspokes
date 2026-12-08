@@ -64,7 +64,7 @@ def execute_invocation(invocation: dict, namespace_cache: dict[str, dict[str, An
                 if i == 0:
                     requested_type = arg_value
             except Exception as e:
-                raise ValueError(f"Cannot evaluate positional argument '{arg_str}'. " f"Error: {e}") from e
+                raise ValueError(f"Cannot evaluate positional argument '{arg_str}'. Error: {e}") from e
 
     # Parse keyword arguments
     kwargs = {}

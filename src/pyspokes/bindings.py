@@ -33,7 +33,7 @@ class SpokeDef:
 T = TypeVar("T")
 
 
-class SpokeBinding(Generic[T]):
+class SpokeBinding(Generic[T]):  # noqa: UP046 - preserve the public generic's runtime behavior
     """A declaration bound to the class or function it points to.
 
     :ivar def_: The declaration.

@@ -211,8 +211,7 @@ class Hub:
         for candidate in candidates:
             if raw is False and candidate.def_.raw:
                 raise SpokeRawMismatchError(
-                    f"The spoke for type {type_}{' named ' + repr(name) if name else ''} is declared raw, "
-                    f"so it cannot be requested with raw=False."
+                    f"The spoke for type {type_}{' named ' + repr(name) if name else ''} is declared raw, so it cannot be requested with raw=False."
                 )
 
             values.append(candidate.class_or_method if raw else candidate.get())

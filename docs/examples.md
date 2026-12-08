@@ -342,8 +342,7 @@ model.complete(redactor.redact("Great bottle! Contact me at ada@example.com"))
 
 audit = {
     requested.__name__: [
-        {"implementation": f"{r.spoke_class.__module__}.{r.spoke_class.__qualname__}", "name": r.name, "default": r.used_default}
-        for r in resolutions
+        {"implementation": f"{r.spoke_class.__module__}.{r.spoke_class.__qualname__}", "name": r.name, "default": r.used_default} for r in resolutions
     ]
     for requested, resolutions in get_resolutions().items()
 }

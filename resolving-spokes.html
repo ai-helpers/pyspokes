@@ -280,8 +280,8 @@ different priorities or different names.</p>
 <h2>By type<a class="headerlink" href="#by-type" title="Link to this heading">¶</a></h2>
 <p>Ask for the interface and you get any implementation; ask for a concrete class
 and you get that class or its subclasses.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">)</span>        <span class="c1"># SlackNotifier instance (highest priority)</span>
-<span class="n">get_spoke</span><span class="p">(</span><span class="n">EmailNotifier</span><span class="p">)</span>   <span class="c1"># EmailNotifier instance</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">)</span>  <span class="c1"># SlackNotifier instance (highest priority)</span>
+<span class="n">get_spoke</span><span class="p">(</span><span class="n">EmailNotifier</span><span class="p">)</span>  <span class="c1"># EmailNotifier instance</span>
 </pre></div>
 </div>
 <p>Passing <code class="docutils literal notranslate"><span class="pre">type</span></code> itself matches every spoke whose type is a class, whatever it
@@ -290,8 +290,8 @@ return annotation.</p>
 </section>
 <section id="by-name">
 <h2>By name<a class="headerlink" href="#by-name" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">)</span>    <span class="c1"># only spokes named "email"</span>
-<span class="n">get_spokes</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">)</span>   <span class="c1"># the same, as a list</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">)</span>  <span class="c1"># only spokes named "email"</span>
+<span class="n">get_spokes</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">)</span>  <span class="c1"># the same, as a list</span>
 </pre></div>
 </div>
 <p>Leaving <code class="docutils literal notranslate"><span class="pre">name</span></code> out means “any name, or none”. To ask specifically for spokes
@@ -313,8 +313,8 @@ priority when nothing is configured:</p>
 <section id="when-nothing-matches">
 <h2>When nothing matches<a class="headerlink" href="#when-nothing-matches" title="Link to this heading">¶</a></h2>
 <p>By default a request that finds nothing returns <code class="docutils literal notranslate"><span class="pre">None</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Clock</span><span class="p">)</span>    <span class="c1"># None</span>
-<span class="n">get_spokes</span><span class="p">(</span><span class="n">Clock</span><span class="p">)</span>   <span class="c1"># None, not an empty list</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Clock</span><span class="p">)</span>  <span class="c1"># None</span>
+<span class="n">get_spokes</span><span class="p">(</span><span class="n">Clock</span><span class="p">)</span>  <span class="c1"># None, not an empty list</span>
 </pre></div>
 </div>
 <section id="provide-a-default">
@@ -371,9 +371,9 @@ argument:</p>
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">)</span>             <span class="c1"># &lt;EmailNotifier object&gt;</span>
-<span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># &lt;class 'EmailNotifier'&gt;</span>
-<span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sms"</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>     <span class="c1"># &lt;function make_sms_notifier&gt;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">)</span>  <span class="c1"># &lt;EmailNotifier object&gt;</span>
+<span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"email"</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># &lt;class 'EmailNotifier'&gt;</span>
+<span class="n">get_spoke</span><span class="p">(</span><span class="n">Notifier</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sms"</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># &lt;function make_sms_notifier&gt;</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">raw=True</span></code> is how you get a class to instantiate with your own arguments, or

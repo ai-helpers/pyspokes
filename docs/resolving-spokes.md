@@ -33,8 +33,8 @@ Ask for the interface and you get any implementation; ask for a concrete class
 and you get that class or its subclasses.
 
 ```python
-get_spoke(Notifier)        # SlackNotifier instance (highest priority)
-get_spoke(EmailNotifier)   # EmailNotifier instance
+get_spoke(Notifier)  # SlackNotifier instance (highest priority)
+get_spoke(EmailNotifier)  # EmailNotifier instance
 ```
 
 Passing `type` itself matches every spoke whose type is a class, whatever it
@@ -44,8 +44,8 @@ return annotation.
 ## By name
 
 ```python
-get_spoke(Notifier, name="email")    # only spokes named "email"
-get_spokes(Notifier, name="email")   # the same, as a list
+get_spoke(Notifier, name="email")  # only spokes named "email"
+get_spokes(Notifier, name="email")  # the same, as a list
 ```
 
 Leaving `name` out means "any name, or none". To ask specifically for spokes
@@ -73,8 +73,8 @@ notifier = get_spoke(Notifier, name=os.getenv("NOTIFY_CHANNEL"))
 By default a request that finds nothing returns `None`:
 
 ```python
-get_spoke(Clock)    # None
-get_spokes(Clock)   # None, not an empty list
+get_spoke(Clock)  # None
+get_spokes(Clock)  # None, not an empty list
 ```
 
 ### Provide a default
@@ -118,9 +118,9 @@ argument:
 | `raw: true`    | the class or function  | the class or function   | `SpokeRawMismatchError`  |
 
 ```python
-get_spoke(Notifier, name="email")             # <EmailNotifier object>
-get_spoke(Notifier, name="email", raw=True)   # <class 'EmailNotifier'>
-get_spoke(Notifier, name="sms", raw=True)     # <function make_sms_notifier>
+get_spoke(Notifier, name="email")  # <EmailNotifier object>
+get_spoke(Notifier, name="email", raw=True)  # <class 'EmailNotifier'>
+get_spoke(Notifier, name="sms", raw=True)  # <function make_sms_notifier>
 ```
 
 `raw=True` is how you get a class to instantiate with your own arguments, or

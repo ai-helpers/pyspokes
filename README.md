@@ -59,11 +59,11 @@ an implementation:
 from notify_app.notifier import Notifier
 from pyspokes import get_spoke, get_spokes
 
-notifier = get_spoke(Notifier)                 # highest priority: SlackNotifier
+notifier = get_spoke(Notifier)  # highest priority: SlackNotifier
 print(notifier.send("ada", "build finished"))  # slack DM to ada: build finished
 
-email = get_spoke(Notifier, name="email")      # pick one by name
-channels = get_spokes(Notifier)                # all of them, highest priority first
+email = get_spoke(Notifier, name="email")  # pick one by name
+channels = get_spokes(Notifier)  # all of them, highest priority first
 ```
 
 Adding a channel means installing a package that ships a `spokes.yaml`; the code above does not

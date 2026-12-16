@@ -51,7 +51,7 @@ test = [
     "anybadge>=1.16.0,<2",
 ]
 docs = [
-    "sphinx>=8.2,<9",
+    "sphinx>=8.2,<10",
     "furo>=2024.8.6",
     "myst-parser>=4.0,<6",
 ]

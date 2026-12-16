@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="CLI and configuration" href="cli-and-configuration.html"><link rel="prev" title="Tutorial: using spokes in an application" href="tutorial-using-spokes.html">
 
-    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>API reference - PySpokes 0.1.0rc5</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
@@ -301,7 +301,7 @@
 <h2>Hub<a class="headerlink" href="#hub" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="pyspokes.Hub">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">Hub</span></span><a class="headerlink" href="#pyspokes.Hub" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">Hub</span></span><a class="headerlink" href="#pyspokes.Hub" title="Link to this definition">¶</a></dt>
 <dd><p>The place where spokes are registered and looked up by type.</p>
 <p>A hub scans the installed packages for <code class="docutils literal notranslate"><span class="pre">spokes.yaml</span></code> files the first time it is asked
 for a spoke, and only once. Spokes added with <a class="reference internal" href="#pyspokes.Hub.register_spoke" title="pyspokes.Hub.register_spoke"><code class="xref py py-meth docutils literal notranslate"><span class="pre">register_spoke()</span></code></a> live next to the
@@ -325,7 +325,7 @@ discovered ones.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pyspokes.Hub.get_spoke">
-<span class="sig-name descname"><span class="pre">get_spoke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default=&lt;function</span> <span class="pre">Hub.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw=None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.Hub.get_spoke" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_spoke</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">Hub.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.Hub.get_spoke" title="Link to this definition">¶</a></dt>
 <dd><p>Return the highest-priority spoke for a type.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -354,7 +354,7 @@ without a name; <code class="docutils literal notranslate"><span class="pre">Non
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pyspokes.Hub.get_spokes">
-<span class="sig-name descname"><span class="pre">get_spokes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default=&lt;function</span> <span class="pre">Hub.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw=None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.Hub.get_spokes" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_spokes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">Hub.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.Hub.get_spokes" title="Link to this definition">¶</a></dt>
 <dd><p>Return every spoke for a type, highest priority first.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -469,7 +469,7 @@ spoke is requested. A function should annotate its return type.</p></li>
 <h2>Data types<a class="headerlink" href="#data-types" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="pyspokes.SpokeDef">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">SpokeDef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">priority</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.SpokeDef" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">SpokeDef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">priority</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.SpokeDef" title="Link to this definition">¶</a></dt>
 <dd><p>One spoke declaration, as written in <code class="docutils literal notranslate"><span class="pre">spokes.yaml</span></code> or passed to <code class="docutils literal notranslate"><span class="pre">register_spoke</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -485,7 +485,7 @@ spoke is requested. A function should annotate its return type.</p></li>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pyspokes.SpokeBinding">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">SpokeBinding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spoke_def</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">class_or_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.SpokeBinding" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">SpokeBinding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spoke_def</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">class_or_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.SpokeBinding" title="Link to this definition">¶</a></dt>
 <dd><p>A declaration bound to the class or function it points to.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
@@ -536,7 +536,7 @@ spoke is requested. A function should annotate its return type.</p></li>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pyspokes.Resolution">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">Resolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spoke_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">used_default</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.Resolution" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyspokes.</span></span><span class="sig-name descname"><span class="pre">Resolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spoke_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">used_default</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyspokes.Resolution" title="Link to this definition">¶</a></dt>
 <dd><p>One recorded answer to a request.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -687,8 +687,8 @@ logged as warnings and recorded in the inventory; they do not stop the scan.
     </aside>
   </div>
 </div><script src="_static/documentation_options.js?v=683ee1de"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), written
 the way Python packaging spells it: `0.1.0a2` is semver's `0.1.0-alpha.2`.
 
+## [0.1.0rc8] - 2026-12-22
+
+- chore(deps-dev): bump mypy from 2.4.1 to 2.5.0 (#21)
+- chore(deps): bump typer from 0.29.3 to 0.29.5 (#20)
+
 ## [0.1.0rc7] - 2026-12-22
 
 - chore(deps-dev): bump ruff from 0.17.7 to 0.17.8 (#23)
@@ -154,6 +159,8 @@ First public alpha of `pyspokes`.
 - Discovery no longer warns `Cannot locate the package: ... does not exist` for distributions whose
   metadata directory is not spelled in normalized form (for example `ruamel.yaml-0.17.40.dist-info`
   or an `.egg-info` directory): the directory the distribution was loaded from is used as is.
+
+[0.1.0rc8]: https://github.com/ai-helpers/pyspokes/compare/0.1.0rc7...0.1.0rc8
 
 [0.1.0rc7]: https://github.com/ai-helpers/pyspokes/compare/0.1.0rc6...0.1.0rc7
 

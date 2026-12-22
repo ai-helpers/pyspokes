@@ -251,153 +251,350 @@
         <article role="main" id="furo-main-content">
           <section id="design-philosophy">
 <h1>Design philosophy<a class="headerlink" href="#design-philosophy" title="Link to this heading">¶</a></h1>
-<p>This page explains why PySpokes works the way it does: the principles behind
-it, the alternatives that were set aside, and what each choice costs. Knowing
-the reasoning makes it easier to tell whether the library fits a problem, and
-to predict how it behaves in a case the other pages do not cover.</p>
+<p>Why PySpokes works the way it does: the principles, the alternatives set
+aside, and what each choice costs.</p>
 <p>For <em>how</em> the hub works, see <a class="reference internal" href="internals.html"><span class="std std-doc">Internals</span></a>.</p>
 <section id="principles">
 <h2>Principles<a class="headerlink" href="#principles" title="Link to this heading">¶</a></h2>
 <section id="a-small-surface">
-<h3>A small surface<a class="headerlink" href="#a-small-surface" title="Link to this heading">¶</a></h3>
-<p>Most applications need two functions: <code class="docutils literal notranslate"><span class="pre">get_spoke</span></code> and <code class="docutils literal notranslate"><span class="pre">get_spokes</span></code>. Providers
-need one file. There is no container to configure, no decorators to apply, and
-a provider’s code does not import PySpokes at all.</p>
-<p>The cost is reach. PySpokes does not wire constructors, manage lifetimes or
-start and stop services. It answers one question, “which implementation of
-this type is installed?”, and leaves the rest to the application.</p>
+<span id="1-a-small-surface"></span><h3>1. A small surface<a class="headerlink" href="#a-small-surface" title="Link to this heading">¶</a></h3>
+<p><strong>Principle:</strong> answer one question, “which implementation of this type is
+installed?”, and leave the rest to the application.</p>
+<p><strong>In practice:</strong></p>
+<ul class="simple">
+<li><p>Two functions for applications: <code class="docutils literal notranslate"><span class="pre">get_spoke</span></code> and <code class="docutils literal notranslate"><span class="pre">get_spokes</span></code></p></li>
+<li><p>One file for providers: <code class="docutils literal notranslate"><span class="pre">spokes.yaml</span></code></p></li>
+<li><p>No container to configure, no decorators to apply</p></li>
+<li><p>A provider’s code does not import PySpokes</p></li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul class="simple">
+<li><p>✅ Quick to learn, little to maintain</p></li>
+<li><p>❌ No constructor wiring</p></li>
+<li><p>❌ No lifetime management, no start and stop of services</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="the-type-is-the-contract">
-<h3>The type is the contract<a class="headerlink" href="#the-type-is-the-contract" title="Link to this heading">¶</a></h3>
-<p>A request names a type, and a spoke matches if it is that type or a subclass.
-There are no string keys to keep in sync between the provider and the
-application: both import the same interface, and a rename is a refactoring the
-tools already understand. The return value is typed too, so
-<code class="docutils literal notranslate"><span class="pre">get_spoke(Greeter)</span></code> is inferred as <code class="docutils literal notranslate"><span class="pre">Greeter</span> <span class="pre">|</span> <span class="pre">None</span></code>.</p>
-<p>The cost is that a factory function must annotate its return type for the hub
-to know what it produces, and that structural typing is out: a spoke has to
-inherit from the requested type, not merely look like it.</p>
+<span id="2-the-type-is-the-contract"></span><h3>2. The type is the contract<a class="headerlink" href="#the-type-is-the-contract" title="Link to this heading">¶</a></h3>
+<p><strong>Principle:</strong> a request names a type; a spoke matches if it is that type or a
+subclass.</p>
+<p><strong>In practice:</strong></p>
+<ul class="simple">
+<li><p>No string keys to keep in sync between provider and application</p></li>
+<li><p>Both sides import the same interface</p></li>
+<li><p>A rename is a refactoring the tools already understand</p></li>
+<li><p>The result is typed: <code class="docutils literal notranslate"><span class="pre">get_spoke(Greeter)</span></code> is inferred as <code class="docutils literal notranslate"><span class="pre">Greeter</span> <span class="pre">|</span> <span class="pre">None</span></code></p></li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul class="simple">
+<li><p>✅ Type-safe, with IDE completion</p></li>
+<li><p>❌ A factory function must annotate its return type</p></li>
+<li><p>❌ No structural typing: a spoke must inherit from the requested type</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="installing-is-configuring">
-<h3>Installing is configuring<a class="headerlink" href="#installing-is-configuring" title="Link to this heading">¶</a></h3>
-<p>A package that ships a <code class="docutils literal notranslate"><span class="pre">spokes.yaml</span></code> is picked up when it is installed. The
-application does not register it, import it or list it anywhere. That is what
-lets a team publish an implementation without a change to the application.</p>
-<p>The cost is that discovery is implicit. What a program gets depends on its
-environment, and the first request pays for a scan. Both have an answer:
-<code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">inventory</span></code> shows what the environment provides, and the
-<code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_PACKAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_SPOKES</span></code> variables or
-<code class="docutils literal notranslate"><span class="pre">disable_discovery()</span></code> narrow or switch off the scan.</p>
+<span id="3-installing-is-configuring"></span><h3>3. Installing is configuring<a class="headerlink" href="#installing-is-configuring" title="Link to this heading">¶</a></h3>
+<p><strong>Principle:</strong> a package that ships a <code class="docutils literal notranslate"><span class="pre">spokes.yaml</span></code> is picked up when it is
+installed.</p>
+<p><strong>In practice:</strong></p>
+<ul class="simple">
+<li><p>The application does not register, import or list the package</p></li>
+<li><p>A team can publish an implementation without a change to the application</p></li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul class="simple">
+<li><p>✅ Zero configuration for the application</p></li>
+<li><p>❌ Discovery is implicit: the result depends on the environment</p></li>
+<li><p>❌ The first request pays for a scan</p></li>
+</ul>
+<p><strong>Mitigation:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">inventory</span></code> shows what the environment provides</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_PACKAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">PYSPOKES_ONLY_SPOKES</span></code> narrow the scan</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disable_discovery()</span></code> switches it off</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="selection-is-explicit">
-<h3>Selection is explicit<a class="headerlink" href="#selection-is-explicit" title="Link to this heading">¶</a></h3>
-<p>Discovery is automatic; the choice between candidates is not left to chance.
-It follows one rule in one order: type, then name, then priority. Nothing
-depends on installation order or import order, with one stated exception: two
-candidates with the same priority keep the order in which they were found.
-When the choice matters, the provider says so with a priority or a name.</p>
-<p>Every choice can also be explained after the fact, through the <code class="docutils literal notranslate"><span class="pre">INFO</span></code> logs,
-<a class="reference internal" href="inspecting.html#resolution-tracking"><span class="std std-ref">resolution tracking</span></a> and the <code class="docutils literal notranslate"><span class="pre">check</span></code>
-command.</p>
+<span id="4-selection-is-explicit"></span><h3>4. Selection is explicit<a class="headerlink" href="#selection-is-explicit" title="Link to this heading">¶</a></h3>
+<p><strong>Principle:</strong> discovery is automatic; the choice between candidates is not
+left to chance.</p>
+<p><strong>In practice:</strong></p>
+<ul class="simple">
+<li><p>One rule, one order: type, then name, then priority</p></li>
+<li><p>Nothing depends on installation order or import order</p></li>
+<li><p>One stated exception: candidates with the same priority keep the order in
+which they were found</p></li>
+<li><p>The provider states what matters with a priority or a name</p></li>
+</ul>
+<p><strong>Every choice can be explained afterwards:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">INFO</span></code> logs</p></li>
+<li><p><a class="reference internal" href="inspecting.html#resolution-tracking"><span class="std std-ref">Resolution tracking</span></a></p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">check</span></code> command</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="work-is-deferred">
-<h3>Work is deferred<a class="headerlink" href="#work-is-deferred" title="Link to this heading">¶</a></h3>
-<p>Importing <code class="docutils literal notranslate"><span class="pre">pyspokes</span></code> does nothing. The scan runs on the first request, and
-only once. A class is instantiated the first time it is requested, not when it
-is discovered.</p>
-<p>Two things are not deferred, on purpose. The module that holds a spoke is
-imported during the scan, so that a broken spoke is reported once, up front,
-rather than at the moment it is needed. And a factory without a return
-annotation is called during the scan, because that is the only way to learn
-its type.</p>
+<span id="5-work-is-deferred"></span><h3>5. Work is deferred<a class="headerlink" href="#work-is-deferred" title="Link to this heading">¶</a></h3>
+<p><strong>Principle:</strong> do nothing until it is needed.</p>
+<p><strong>In practice:</strong></p>
+<ul class="simple">
+<li><p>Importing <code class="docutils literal notranslate"><span class="pre">pyspokes</span></code> does nothing</p></li>
+<li><p>The scan runs on the first request, and only once</p></li>
+<li><p>A class is instantiated the first time it is requested, not when it is
+discovered</p></li>
+</ul>
+<p><strong>Not deferred, on purpose:</strong></p>
+<ul class="simple">
+<li><p>A spoke’s module is imported during the scan, so a broken spoke is reported
+once, up front</p></li>
+<li><p>A factory without a return annotation is called during the scan: it is the
+only way to learn its type</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="one-broken-spoke-does-not-break-the-rest">
-<h3>One broken spoke does not break the rest<a class="headerlink" href="#one-broken-spoke-does-not-break-the-rest" title="Link to this heading">¶</a></h3>
-<p>A malformed entry, or a spoke whose module fails to import, is skipped with a
-warning. The rest of the file and the other packages still load. On the
-application side, a request that finds nothing returns <code class="docutils literal notranslate"><span class="pre">None</span></code> unless the
-caller asked for a <code class="docutils literal notranslate"><span class="pre">default</span></code> or set <code class="docutils literal notranslate"><span class="pre">required=True</span></code>.</p>
-<p>The cost is that a problem can pass unnoticed: a skipped spoke is a warning in
-a log, and the next candidate quietly takes its place. Use <code class="docutils literal notranslate"><span class="pre">required=True</span></code> for
-what the application cannot do without, and run <code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">check</span></code> in CI to
-catch the rest before deployment.</p>
+<span id="6-one-broken-spoke-does-not-break-the-rest"></span><h3>6. One broken spoke does not break the rest<a class="headerlink" href="#one-broken-spoke-does-not-break-the-rest" title="Link to this heading">¶</a></h3>
+<p><strong>Principle:</strong> skip what is broken, load everything else.</p>
+<p><strong>In practice:</strong></p>
+<ul class="simple">
+<li><p>A malformed entry is skipped with a warning</p></li>
+<li><p>So is a spoke whose module fails to import</p></li>
+<li><p>The rest of the file and the other packages still load</p></li>
+<li><p>A request that finds nothing returns <code class="docutils literal notranslate"><span class="pre">None</span></code>, unless the caller passed a
+<code class="docutils literal notranslate"><span class="pre">default</span></code> or set <code class="docutils literal notranslate"><span class="pre">required=True</span></code></p></li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul class="simple">
+<li><p>✅ The application degrades instead of crashing</p></li>
+<li><p>❌ A problem can pass unnoticed: a warning in a log, and the next candidate
+takes the place</p></li>
+</ul>
+<p><strong>Mitigation:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">required=True</span></code> for what the application cannot do without</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyspokes-cli</span> <span class="pre">check</span></code> in CI to catch the rest before deployment</p></li>
+</ul>
 </section>
 </section>
 <section id="decisions">
 <h2>Decisions<a class="headerlink" href="#decisions" title="Link to this heading">¶</a></h2>
 <section id="why-a-yaml-file">
 <h3>Why a YAML file<a class="headerlink" href="#why-a-yaml-file" title="Link to this heading">¶</a></h3>
-<p>The alternatives were Python code that registers spokes when imported,
-entry points alone, and a section of <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p>
-<p>A data file can be read without importing the package, which is what makes the
-inventory possible and lets discovery report a broken spoke instead of
-crashing on it. It sits inside the package, so it travels with the wheel and
-is still there in an editable install. Entry points can advertise objects but
-have no room for a priority or a <code class="docutils literal notranslate"><span class="pre">raw</span></code> flag; PySpokes uses them for one thing
-only, letting a package <a class="reference internal" href="declaring-spokes.html#declaring-the-package-through-an-entry-point"><span class="std std-ref">announce where its file is</span></a>.</p>
-<p>The cost is a dependency on PyYAML, and a file that build backends may leave
-out of the wheel unless told to include it.</p>
+<p><strong>Alternatives:</strong> Python code that registers spokes when imported, entry
+points alone, a section of <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p>
+<p><strong>Reasons:</strong></p>
+<ul class="simple">
+<li><p>Readable without importing the package: this makes the inventory possible</p></li>
+<li><p>Discovery can report a broken spoke instead of crashing on it</p></li>
+<li><p>The file sits inside the package: it travels with the wheel and survives an
+editable install</p></li>
+<li><p>Entry points have no room for a priority or a <code class="docutils literal notranslate"><span class="pre">raw</span></code> flag. PySpokes uses them
+only to let a package
+<a class="reference internal" href="declaring-spokes.html#declaring-the-package-through-an-entry-point"><span class="std std-ref">announce where its file is</span></a></p></li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul class="simple">
+<li><p>❌ A dependency on PyYAML</p></li>
+<li><p>❌ Build backends may leave the file out of the wheel unless told to include
+it</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="why-discovery-is-automatic">
 <h3>Why discovery is automatic<a class="headerlink" href="#why-discovery-is-automatic" title="Link to this heading">¶</a></h3>
-<p>The alternative is explicit registration only, which PySpokes also supports
-through <code class="docutils literal notranslate"><span class="pre">register_spoke</span></code>. Making it the only way would move the list of
-implementations back into the application, which is the coupling the library
-exists to remove.</p>
+<p><strong>Alternative:</strong> explicit registration only.</p>
+<p><strong>Reasons:</strong></p>
+<ul class="simple">
+<li><p>Registration only would move the list of implementations back into the
+application</p></li>
+<li><p>That coupling is what the library exists to remove</p></li>
+<li><p>Explicit registration stays available through <code class="docutils literal notranslate"><span class="pre">register_spoke</span></code></p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="why-one-instance-per-spoke">
 <h3>Why one instance per spoke<a class="headerlink" href="#why-one-instance-per-spoke" title="Link to this heading">¶</a></h3>
-<p>The alternatives were a new instance per request, or configurable scopes.</p>
-<p>Most spokes are services: a client, a gateway, a formatter. One shared
-instance is what such code expects, and it is the cheapest thing to reason
-about. Scopes need to know what a “request” is, which ties a library to a web
-framework.</p>
-<p>When one shared instance is wrong, the application takes over construction: it
-asks for the class with <code class="docutils literal notranslate"><span class="pre">raw=True</span></code>, or the provider declares the spoke
-<code class="docutils literal notranslate"><span class="pre">raw:</span> <span class="pre">true</span></code>.</p>
+<p><strong>Alternatives:</strong> a new instance per request, configurable scopes.</p>
+<p><strong>Reasons:</strong></p>
+<ul class="simple">
+<li><p>Most spokes are services: a client, a gateway, a formatter</p></li>
+<li><p>One shared instance is what such code expects, and the cheapest to reason
+about</p></li>
+<li><p>Scopes need to know what a “request” is, which ties a library to a web
+framework</p></li>
+</ul>
+<p><strong>When one shared instance is wrong:</strong></p>
+<ul class="simple">
+<li><p>The application asks for the class with <code class="docutils literal notranslate"><span class="pre">raw=True</span></code></p></li>
+<li><p>Or the provider declares the spoke <code class="docutils literal notranslate"><span class="pre">raw:</span> <span class="pre">true</span></code></p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="why-priorities">
 <h3>Why priorities<a class="headerlink" href="#why-priorities" title="Link to this heading">¶</a></h3>
-<p>The alternative was “first found wins”. That makes the result depend on the
-order in which packages are installed or listed, which differs between a
-laptop and a container. A number in the provider’s own file is the same
-everywhere, and lets a package override another without uninstalling it.</p>
-<p>The cost is that priorities are a shared number line with no owner. Two
-providers that both choose <code class="docutils literal notranslate"><span class="pre">10</span></code> are back to discovery order.</p>
+<p><strong>Alternative:</strong> first found wins.</p>
+<p><strong>Reasons:</strong></p>
+<ul class="simple">
+<li><p>“First found” depends on installation order, which differs between a laptop
+and a container</p></li>
+<li><p>A number in the provider’s own file is the same everywhere</p></li>
+<li><p>A package can override another without uninstalling it</p></li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul class="simple">
+<li><p>❌ Priorities are a shared number line with no owner</p></li>
+<li><p>❌ Two providers that both choose <code class="docutils literal notranslate"><span class="pre">10</span></code> are back to discovery order</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="why-names">
 <h3>Why names<a class="headerlink" href="#why-names" title="Link to this heading">¶</a></h3>
-<p>The alternative was one interface per variant. Names let several
-implementations of the same interface coexist and be chosen by configuration,
-without a new type for each. They are plain strings, so nothing checks them:
-a misspelled name finds nothing. <code class="docutils literal notranslate"><span class="pre">spokes_by_name</span></code> exists to turn that into a
-readable error.</p>
+<p><strong>Alternative:</strong> one interface per variant.</p>
+<p><strong>Reasons:</strong></p>
+<ul class="simple">
+<li><p>Several implementations of one interface can coexist</p></li>
+<li><p>The choice between them is made by configuration</p></li>
+<li><p>No new type for each variant</p></li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul class="simple">
+<li><p>❌ Names are plain strings: a misspelled name finds nothing</p></li>
+<li><p>✅ <code class="docutils literal notranslate"><span class="pre">spokes_by_name</span></code> turns that into a readable error</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="why-errors-keep-their-built-in-base">
 <h3>Why errors keep their built-in base<a class="headerlink" href="#why-errors-keep-their-built-in-base" title="Link to this heading">¶</a></h3>
-<p>Every error derives from <code class="docutils literal notranslate"><span class="pre">PySpokesError</span></code>, and each also inherits from
-<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> or <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>. Code can catch the library’s errors
-specifically, and code that already catches the built-in ones keeps working.</p>
+<ul class="simple">
+<li><p>Every error derives from <code class="docutils literal notranslate"><span class="pre">PySpokesError</span></code>: code can catch the library’s
+errors specifically</p></li>
+<li><p>Each also inherits from <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> or <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>: code that already
+catches the built-in ones keeps working</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="why-the-command-line-is-an-extra">
 <h3>Why the command line is an extra<a class="headerlink" href="#why-the-command-line-is-an-extra" title="Link to this heading">¶</a></h3>
-<p>The library is imported by every application that uses it; the command line is
-used by developers and CI. Keeping Typer and Rich in the <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra leaves
-the runtime dependency at PyYAML alone.</p>
+<ul class="simple">
+<li><p>The library is imported by every application that uses it</p></li>
+<li><p>The command line is used by developers and CI only</p></li>
+<li><p>Typer and Rich stay in the <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra: the runtime dependency is PyYAML
+alone</p></li>
+</ul>
 </section>
+<hr class="docutils" />
 <section id="why-configuration-is-read-on-first-use">
 <h3>Why configuration is read on first use<a class="headerlink" href="#why-configuration-is-read-on-first-use" title="Link to this heading">¶</a></h3>
-<p>The environment variables are read when the hub first does something, not when
-<code class="docutils literal notranslate"><span class="pre">pyspokes</span></code> is imported. A program or a test can therefore set them from
-Python, as long as it does so before the first request.</p>
+<ul class="simple">
+<li><p>Environment variables are read when the hub first does something, not when
+<code class="docutils literal notranslate"><span class="pre">pyspokes</span></code> is imported</p></li>
+<li><p>A program or a test can set them from Python, as long as it does so before
+the first request</p></li>
+</ul>
 </section>
+</section>
+<section id="architecture-decisions">
+<h2>Architecture decisions<a class="headerlink" href="#architecture-decisions" title="Link to this heading">¶</a></h2>
+<p>The short version. <a class="reference internal" href="internals.html"><span class="std std-doc">Internals</span></a> has the details.</p>
+<section id="discovery">
+<h3>Discovery<a class="headerlink" href="#discovery" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>First get_spoke() call
+    ↓
+Pass 1: distributions with a `pyspokes` entry point (metadata only)
+    ↓
+Pass 2: every other installed distribution (probe for spokes.yaml)
+    ↓
+Apply PYSPOKES_ONLY_PACKAGES
+    ↓
+Parse each spokes.yaml
+    ↓
+Import the module of each valid entry
+    ↓
+Keep one binding per spoke
+</pre></div>
+</div>
+<p><strong>Key insight:</strong> scanning is the expensive part, so it runs once.</p>
+<ul class="simple">
+<li><p>Nothing is scanned at import time</p></li>
+<li><p>A process that calls <code class="docutils literal notranslate"><span class="pre">disable_discovery()</span></code> and only uses <code class="docutils literal notranslate"><span class="pre">register_spoke</span></code>
+never scans</p></li>
+<li><p>A failed scan is remembered: every later request raises the same error
+rather than retrying against a half-read environment</p></li>
+</ul>
+</section>
+<section id="resolution">
+<h3>Resolution<a class="headerlink" href="#resolution" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>get_spoke(Type, name=None)
+    ↓
+Filter bindings by type (exact or subclass)
+    ↓
+Filter by name (if given)
+    ↓
+Sort by priority (highest first)
+    ↓
+Call the winner (built once, then cached)
+    ↓
+Return
+</pre></div>
+</div>
+<p><strong>Key insight:</strong> type → name → priority, always in that order.</p>
+<ul class="simple">
+<li><p>Bindings live in a flat list, with no index keyed by type</p></li>
+<li><p>At the number of spokes a real application has, a linear pass is cheaper
+than keeping an index up to date</p></li>
+</ul>
+</section>
+<section id="caching">
+<h3>Caching<a class="headerlink" href="#caching" title="Link to this heading">¶</a></h3>
+<p><strong>Cached:</strong></p>
+<ul class="simple">
+<li><p>The scan result (one binding per spoke)</p></li>
+<li><p>The instance built for each spoke</p></li>
+<li><p>A failed scan</p></li>
+</ul>
+<p><strong>Not cached:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">raw</span></code> spokes: the application builds its own instances</p></li>
+</ul>
+</section>
+<section id="cost">
+<h3>Cost<a class="headerlink" href="#cost" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>First request:</strong> one pass over the installed distributions, plus the
+import of every module that holds a spoke</p></li>
+<li><p><strong>Later requests:</strong> a filter and a sort over the bindings</p></li>
+<li><p><strong>Logging at <code class="docutils literal notranslate"><span class="pre">INFO</span></code>:</strong> an extra stack walk per request to find the caller</p></li>
+</ul>
+</section>
+</section>
+<section id="influences">
+<h2>Influences<a class="headerlink" href="#influences" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Python entry points:</strong> packages advertise what they provide through their
+own metadata. PySpokes adds resolution by type, priorities, names and
+tooling on top (see
+<a class="reference internal" href="internals.html#compared-to-entry-points-alone"><span class="std std-ref">Compared to entry points alone</span></a>)</p></li>
+<li><p><strong>The hub-and-spoke model:</strong> the application is the hub, and every
+implementation it can plug in is a spoke</p></li>
+</ul>
 </section>
 <section id="what-is-left-out">
 <h2>What is left out<a class="headerlink" href="#what-is-left-out" title="Link to this heading">¶</a></h2>
-<p>PySpokes has no constructor injection, no scopes, no version negotiation, no
-sandboxing and no hot reloading. Each of these is a deliberate omission, and
-<a class="reference internal" href="internals.html#what-pyspokes-does-not-do"><span class="std std-ref">Internals</span></a> gives the reason for each
-one, together with <a class="reference internal" href="internals.html#when-to-use-it"><span class="std std-ref">the cases where another tool fits better</span></a>.</p>
+<p>Deliberate omissions:</p>
+<ul class="simple">
+<li><p>Constructor injection</p></li>
+<li><p>Scopes</p></li>
+<li><p>Version negotiation</p></li>
+<li><p>Sandboxing</p></li>
+<li><p>Hot reloading</p></li>
+</ul>
+<p><a class="reference internal" href="internals.html#what-pyspokes-does-not-do"><span class="std std-ref">Internals</span></a> gives the reason for each
+one, and lists
+<a class="reference internal" href="internals.html#when-to-use-it"><span class="std std-ref">the cases where another tool fits better</span></a>.</p>
 </section>
 </section>
 
@@ -458,12 +655,12 @@ one, together with <a class="reference internal" href="internals.html#when-to-us
             <ul>
 <li><a class="reference internal" href="#">Design philosophy</a><ul>
 <li><a class="reference internal" href="#principles">Principles</a><ul>
-<li><a class="reference internal" href="#a-small-surface">A small surface</a></li>
-<li><a class="reference internal" href="#the-type-is-the-contract">The type is the contract</a></li>
-<li><a class="reference internal" href="#installing-is-configuring">Installing is configuring</a></li>
-<li><a class="reference internal" href="#selection-is-explicit">Selection is explicit</a></li>
-<li><a class="reference internal" href="#work-is-deferred">Work is deferred</a></li>
-<li><a class="reference internal" href="#one-broken-spoke-does-not-break-the-rest">One broken spoke does not break the rest</a></li>
+<li><a class="reference internal" href="#a-small-surface">1. A small surface</a></li>
+<li><a class="reference internal" href="#the-type-is-the-contract">2. The type is the contract</a></li>
+<li><a class="reference internal" href="#installing-is-configuring">3. Installing is configuring</a></li>
+<li><a class="reference internal" href="#selection-is-explicit">4. Selection is explicit</a></li>
+<li><a class="reference internal" href="#work-is-deferred">5. Work is deferred</a></li>
+<li><a class="reference internal" href="#one-broken-spoke-does-not-break-the-rest">6. One broken spoke does not break the rest</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#decisions">Decisions</a><ul>
@@ -477,6 +674,14 @@ one, together with <a class="reference internal" href="internals.html#when-to-us
 <li><a class="reference internal" href="#why-configuration-is-read-on-first-use">Why configuration is read on first use</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#architecture-decisions">Architecture decisions</a><ul>
+<li><a class="reference internal" href="#discovery">Discovery</a></li>
+<li><a class="reference internal" href="#resolution">Resolution</a></li>
+<li><a class="reference internal" href="#caching">Caching</a></li>
+<li><a class="reference internal" href="#cost">Cost</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#influences">Influences</a></li>
 <li><a class="reference internal" href="#what-is-left-out">What is left out</a></li>
 </ul>
 </li>
